@@ -10,7 +10,9 @@
   .venv/bin/python bot.py vagt-nulstil [strategi]
   .venv/bin/python bot.py check
   .venv/bin/python bot.py reset
-  .venv/bin/python bot.py cleanup
+    .venv/bin/python bot.py cleanup
+    .venv/bin/python bot.py rapport
+    .venv/bin/python bot.py test-status
 """
 from __future__ import annotations
 
@@ -20,8 +22,8 @@ import sys
 import time
 
 from krypto import (
-    cleanup, config, data, dry, engine, equity, guard, learner, logger,
-    polymarket, regime, riskguard, scanner, security, signal, snapshot, state,
+    analyst, candles, cleanup, config, data, dry, engine, equity, guard, learner, logger,
+    polymarket, regime, riskguard, scanner, security, signal, snapshot, state, testperiod,
 )
 from krypto.equity import new_account
 from krypto.state import fmt_ts, now
@@ -66,6 +68,18 @@ def tick(offline=False):
 def _tick(cfg):
     st = state.load(cfg)
     _ensure(st, cfg)
+    if testperiod.maybe_start(st, cfg):
+        logger.event(
+            "KAPITAL", "test-start",
+            f"TEST_START {st['test_window']['test_start']} TEST_END {st['test_window']['test_end']}",
+            coin="—", mode="live",
+        )
+    else:
+        st["test_window"] = testperiod.load(cfg)
+    if not testperiod.allows(cfg):
+        logger.event("KAPITAL", "test-slut", "TEST_END nået. Ingen handel.", coin="—", mode="live")
+        state.save(st)
+        return st
     t0 = now()
     client = dry.DryClient(st.get("ticks", 0)) if cfg.offline else data.LiveClient()
     rng = random.Random((st.get("ticks") or 0) + 17) if cfg.offline else random
@@ -88,6 +102,14 @@ def _tick(cfg):
         if key not in markets and key not in held and key not in st["watchlist"]:
             del lh[key]
 
+    candle_stats = candles.attach(st, cfg, markets, client)
+    ctx = candles.context(st, cfg, markets, client)
+    logger.event(
+        "SKANNER", "lys",
+        f"{candle_stats['pools']} puljer, {candle_stats['calls']} kald, {candle_stats['trades']} handler"
+        + (f" | {candle_stats['note']}" if candle_stats.get("note") else ""),
+        coin="—", mode="live",
+    )
     rg = regime.update(st, markets, cfg, client)
     learned = learner.update(st, cfg, rng)
     live_name = learned["arm"] if learned["arm"] in cfg.arms else cfg.learner_default_arm
@@ -98,10 +120,20 @@ def _tick(cfg):
         for pos in list(acct["positions"]):
             arm = cfg.arms.get(pos.get("arm"), live_arm)
             market = markets.get(pos["key"])
-            why = engine.manage(acct, pos, market, arm, cfg, rng)
+            why = None
+            if (
+                getattr(arm, "exit_dry_volume", False) and market
+                and market.get("vol_ratio") is not None and market["vol_ratio"] < 0.8
+                and (now() - pos["opened"]) > 600
+            ):
+                why = "volumen tørrer ud"
+            if why is None:
+                why = engine.manage(acct, pos, market, arm, cfg, rng)
             if not why:
                 continue
-            pnl, pct, summary = engine.close(acct, pos, market, cfg, why, arm.cooldown_min, rng)
+            pnl, pct, summary = engine.close(
+                acct, pos, market, cfg, why, arm.cooldown_min, rng, rg.get("label"),
+            )
             riskguard.schedule_watch(st, summary, cfg.post_watch_ticks)
             closed_n += 1
             tag = "PAPIR-SHORT (simuleret) " if pos.get("paper_short") else ""
@@ -135,15 +167,25 @@ def _tick(cfg):
                     guard_blocks += 1
 
     cand = {}
+    sig_counts = {}
     for market in markets.values():
+        if "key" not in market:
+            market["key"] = f"{market.get('chain')}:{market.get('token')}"
         for name, arm in _targets(market, st, cfg, live_arm):
             if market.get("kind") == "polymarket":
                 ok, flags, side, meta = polymarket.evaluate(market, arm)
             else:
-                ok, flags, side, meta = signal.signal(market, arm, cfg)
+                ok, flags, side, meta = signal.signal(market, arm, cfg, ctx)
             if not ok:
                 continue
+            sig_counts[arm.name] = sig_counts.get(arm.name, 0) + 1
             cand.setdefault(market["key"], []).append((name, arm, flags, side, meta))
+    if sig_counts:
+        logger.event(
+            "SIGNAL", "pr-strategi",
+            " ".join(f"{k}:{v}" for k, v in sorted(sig_counts.items())),
+            coin="—", mode="live",
+        )
 
     paused = bool(st["control"].get("paused"))
     opened = []
@@ -253,13 +295,16 @@ def _tick(cfg):
         "guard": {"halted": halted, "blocks": guard_blocks},
         "opened": opened,
     }
-    snapshot.write(st, cfg)
-    state.save(st)
     logger.event(
         "KAPITAL", "tick",
-        f"#{st['ticks']} LIVE følger {live_arm.label} ({now() - t0:.1f}s)" + (" [TØR]" if cfg.offline else ""),
+        f"#{st['ticks']} markeder {len(markets)} lyspuljer {candle_stats['pools']} kald {candle_stats['calls']} "
+        f"signaler {sum(sig_counts.values())} vagt {guard_blocks} åbnet {len(opened)} "
+        f"LIVE følger {live_arm.label} ({now() - t0:.1f}s)" + (" [TØR]" if cfg.offline else ""),
         coin="—", mode="live",
     )
+    logger.cap_events()
+    snapshot.write(st, cfg)
+    state.save(st)
     return st
 
 
@@ -330,7 +375,10 @@ def stop_all(why="manuel stop"):
                 market = {"price": p["last_price"], "liq": p.get("prev_liq") or p["entry_liq"]}
                 reason = why + " (sidste kendte pris)"
             arm = cfg.arms.get(p.get("arm"), cfg.arms[cfg.learner_default_arm])
-            pnl, pct, _summary = engine.close(acct, p, market, cfg, reason, arm.cooldown_min)
+            exit_regime = (st.get("regime") or {}).get("label")
+            pnl, pct, _summary = engine.close(
+                acct, p, market, cfg, reason, arm.cooldown_min, None, exit_regime,
+            )
             out.append(f"{p['symbol']} {pct:+.1f}% ({usd(pnl)})")
         st["control"] = {"paused": True, "since": now(), "reason": why}
         equity.update(st, "stop")
@@ -425,6 +473,15 @@ def main(argv=None):
             shutil.move(str(data_dir), str(dst))
             print("arkiveret til", dst)
         print("ny tilstand ved næste tick")
+    elif cmd == "rapport":
+        cfg = config.load()
+        text = analyst.write_rapport(testperiod.load(cfg))
+        print(text)
+    elif cmd == "test-status":
+        cfg = config.load()
+        text, code = testperiod.status_text(cfg)
+        print(text)
+        sys.exit(code)
     elif cmd == "cleanup":
         cfg = config.load()
         with state.lock(wait=True):

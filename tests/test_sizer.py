@@ -80,4 +80,3 @@ def test_targets_are_at_least_twice_the_stop_and_above_fees(data_dir):
             assert arm.tp_pct >= 2 * arm.sl_pct
             assert arm.tp_pct > fee
             assert arm.min_liq >= 40000
-        assert name in {"mellem", "dyk", "trend", "polymarket"}

@@ -153,7 +153,7 @@ body.open .mask{opacity:1;pointer-events:auto}
 "use strict";
 const AGENTS={
   "SKANNER":"#3fd0e0","SIGNAL":"#d6e36a","RUGTJEK":"#ff8a3d","REGIME":"#ffc53d",
-  "LÆRING":"#c58cff","VAGTEN":"#ffb020","STØRRELSE":"#7fa8ff","UDFØRELSE":"#2fe39a",
+  "LÆRING":"#c58cff","VAGTEN":"#ffb020","ANALYTIKER":"#f2a2ff","STØRRELSE":"#7fa8ff","UDFØRELSE":"#2fe39a",
   "RISIKOVAGT":"#ff4d6a","OPRYDNING":"#93a1b8","KAPITAL":"#9ad1ff"
 };
 const hidden=new Set();
@@ -203,7 +203,9 @@ function draw(){
     '<span>vagt-stop <b class="'+(halt?"down":"up")+'">'+(halt?halt:"ingen")+'</b></span>'+
     '<span>regime <b>'+esc((data.regime&&data.regime.label)||"—")+' '+(data.regime&&data.regime.score!=null?Math.round(data.regime.score):"—")+'</b></span>'+
     (best?'<span>fører <b>'+esc(best.name)+'</b></span>':"")+
-    '<span>Polymarket <b class="warn">fra</b></span>';
+    '<span>Polymarket <b class="warn">fra</b></span>'+
+    '<span>TEST_START <b>'+esc(data.testStart||"sættes ved første kørsel")+'</b></span>'+
+    '<span>TEST_END <b>'+esc(data.testEnd||"—")+'</b></span>';
   const cols=[["rank","#","l"],["name","strategi","l"],["st","status","l"],["trades","handler",""],["win","gevinst %",""],["pnl","P&L",""],["spark","forløb",""]];
   document.getElementById("blocks").innerHTML=groups.map(g=>{
     const isOpen=openFams.has(g.f.id)||!!query||famFilter===g.f.id;
@@ -299,10 +301,14 @@ document.getElementById("pz").addEventListener("click",()=>{
 document.getElementById("mask").onclick=()=>{sel=null; document.body.classList.remove("open");};
 function clock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("da-DK",{hour12:false});}
 setInterval(clock,1000); clock();
+// GitHub Pages (main /docs) læser den committede snapshot.json ved siden af siden.
 async function pull(){
   try{
     const res=await fetch("snapshot.json?ts="+Date.now(),{cache:"no-store"});
-    if(res.ok){data=await res.json(); draw(); return;}
+    if(res.ok){
+      const body=await res.json();
+      if(body&&body.strategies){data=body; draw(); return;}
+    }
   }catch(e){}
   if(!data && window.EKSEMPEL){data=window.EKSEMPEL; draw();}
 }

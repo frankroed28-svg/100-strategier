@@ -93,7 +93,15 @@ Andre kommandoer:
 .venv/bin/python bot.py cleanup
 ```
 
-Der er ingen GitHub Actions, og botten bliver ikke deployet nogen steder.
+## GitHub Actions
+
+Botten kører på GitHub Actions, uden en lokal maskine. `.github/workflows/bot.yml` starter hvert 5. minut og kan også startes med workflow_dispatch. Hvert job tager fire papir-ticks med 60 sekunder imellem og committer status til `main`, hvis noget er ændret.
+
+Alle 49 strategier starter på samme TEST_START. Det tidspunkt sættes af det første Actions-tick og gemmes i `data/test_window.json`. Samtidig nulstilles alle papirkonti til deres startsaldo. Testen slutter TEST_END 2026-12-21 kl. 21:45 dansk tid. Derefter stopper jobbet uden at handle.
+
+Stop den ved at slå workflowet fra: GitHub → Actions → papir-bot → Disable workflow.
+
+Dashboardet læser `docs/snapshot.json`. GitHub Pages skal pege på branch `main` og mappen `/docs`.
 
 ## Dashboard
 

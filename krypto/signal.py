@@ -1,14 +1,14 @@
 """SIGNAL pr. strategi. Lang og papir-short hvor det giver mening på spot."""
 from __future__ import annotations
 
-from . import polymarket
+from . import polymarket, stratsignals
 
 
 def _bs(buys, sells):
     return buys / max(sells, 1)
 
 
-def signal(market, arm, cfg):
+def signal(market, arm, cfg, ctx=None):
     """Returnerer ok, flag, side, meta. Side er long eller short."""
     if arm.market == "polymarket" or market.get("kind") == "polymarket":
         if arm.name != "polymarket":
@@ -20,6 +20,8 @@ def signal(market, arm, cfg):
         return ok, flags, side, meta
     if market.get("kind") not in (None, "dex", "spot"):
         return False, [], "long", {}
+    if arm.signal in stratsignals.FNS:
+        return stratsignals.evaluate(market, arm, ctx)
     kind = arm.signal
     if kind == "mid_trend":
         return _mid(market, arm)

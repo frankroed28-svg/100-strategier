@@ -64,6 +64,9 @@ DEFAULTS = {
     "cleanup_stop_tight_frac": 0.5,
     "http_timeout": 20,
     "memecoin_min_liq": 40000,
+    "event_log_max_lines": 5000,
+    "test_start": "2026-12-14T21:45:00+01:00",
+    "test_end": "2026-12-21T21:45:00+01:00",
 }
 
 # Fælles strategi-felter. Hver strategi overskriver det, den skal.
@@ -265,6 +268,8 @@ def validate_arm(arm, fee_pct):
 
 
 def load():
+    from .catalog import extra_arms, extra_names
+
     cfg = dict(DEFAULTS)
     path = DATA_DIR / "config.json"
     if path.exists():
@@ -273,8 +278,18 @@ def load():
     arms_path = DATA_DIR / "arms.json"
     if arms_path.exists():
         overrides = json.loads(arms_path.read_text(encoding="utf-8"))
+    balances = dict(cfg.get("balances") or {})
+    allowed = list(cfg.get("allowed_strategies") or [])
+    for name in extra_names():
+        balances.setdefault(name, 500.0)
+        if name not in allowed:
+            allowed.append(name)
+    cfg["balances"] = balances
+    cfg["allowed_strategies"] = allowed
+    defs = dict(ARMS)
+    defs.update(extra_arms())
     arms = {}
-    for name, raw in ARMS.items():
+    for name, raw in defs.items():
         data = dict(ARM_BASE)
         data.update(raw)
         data.update(overrides.get(name, {}))
@@ -288,6 +303,7 @@ def load():
         cfg["balances"] = balances
         allowed = [n for n in cfg.get("allowed_strategies") or [] if n != "polymarket"]
         cfg["allowed_strategies"] = allowed
+    cfg["learner_arms"] = [n for n in cfg["allowed_strategies"] if n != "polymarket"]
     cfg["arms"] = arms
     if os.environ.get("KRYPTO_OFFLINE") == "1":
         cfg["offline"] = True

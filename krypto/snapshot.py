@@ -161,6 +161,8 @@ def build(st, cfg):
         "regime": {k: (st.get("regime") or {}).get(k) for k in ("score", "label", "sol", "eth", "breadth")},
         "halted": list(halted),
         "polymarketEnabled": bool(cfg.polymarket_enabled),
+        "testStart": (st.get("test_window") or {}).get("test_start"),
+        "testEnd": (st.get("test_window") or {}).get("test_end") or getattr(cfg, "test_end", None),
         "families": fams,
         "strategies": strategies,
         "events": events,

@@ -31,6 +31,20 @@ def event(agent, action, result="", coin="—", mode="live", **extra):
     return rec
 
 
+def cap_events(limit=None):
+    """Behold kun de seneste linjer, så events.jsonl ikke vokser uden loft."""
+    if limit is None:
+        limit = int(getattr(config.load(), "event_log_max_lines", 5000))
+    path = config.DATA_DIR / "events.jsonl"
+    if not path.exists():
+        return 0
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if len(lines) <= limit:
+        return len(lines)
+    path.write_text("\n".join(lines[-limit:]) + "\n", encoding="utf-8")
+    return limit
+
+
 def trade(kind, reason, **data):
     if not reason or not str(reason).strip():
         raise ValueError("LOG: ingen handel uden grund")

@@ -26,6 +26,15 @@ def test_log_is_append_only(data_dir):
     assert len(feed.filter_events(rows, mode="shadow")) == 1
 
 
+def test_events_keep_last_lines(data_dir):
+    from krypto import logger
+    for i in range(12):
+        logger.event("SKANNER", f"n{i}", "x", coin="A")
+    assert logger.cap_events(5) == 5
+    rows = feed.read_events()
+    assert [row["action"] for row in rows] == [f"n{i}" for i in range(7, 12)]
+
+
 def test_user_agent_is_ascii():
     from krypto.data import _session
 

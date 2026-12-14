@@ -175,7 +175,7 @@ def partial(acct, pos, frac, market, cfg, reason, rng=None):
     return net
 
 
-def close(acct, pos, market, cfg, reason, cooldown_min, rng=None):
+def close(acct, pos, market, cfg, reason, cooldown_min, rng=None, regime_exit=None):
     rng = rng or random
     if market is None:
         # Ingen pris: antag værdiløs for lang, og dårligt dække for short.
@@ -240,6 +240,27 @@ def close(acct, pos, market, cfg, reason, cooldown_min, rng=None):
         mae_pct=rec["mae_pct"], mode=mode, setup=pos.get("setup"),
     )
     learner.record(acct["name"], pos, pct, reason)
+    from .analyst import record_trade
+    record_trade({
+        "strategy": pos["arm"],
+        "symbol": pos["symbol"],
+        "side": pos["side"],
+        "entry": pos["entry_price"],
+        "exit": exit_px,
+        "pnl_usd": pnl,
+        "pnl_pct": pct,
+        "hold_min": (now() - pos["opened"]) / 60.0,
+        "mfe_pct": rec["mfe_pct"],
+        "mae_pct": rec["mae_pct"],
+        "sl_pct": pos.get("sl_pct"),
+        "tp_pct": pos.get("tp_pct"),
+        "partials": len(pos.get("partials") or []),
+        "regime_entry": (pos.get("features") or {}).get("regime"),
+        "regime_exit": regime_exit,
+        "exit_reason": reason,
+        "mode": mode,
+        "paper_short": bool(pos.get("paper_short")),
+    })
     summary = {
         "acct": acct["name"],
         "key": pos["key"],

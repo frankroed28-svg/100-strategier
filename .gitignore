@@ -3,6 +3,14 @@ __pycache__/
 .pytest_cache/
 *.pyc
 loop.log
-data/**
+data/*
 !data/.gitkeep
-docs/snapshot.json
+!data/state.json
+!data/events.jsonl
+!data/equity.csv
+!data/curves.csv
+!data/snapshot.json
+!data/analysis.jsonl
+!data/rapport.md
+!data/test.json
+!data/test_window.json
