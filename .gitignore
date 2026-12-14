@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+loop.log
+data/**
+!data/.gitkeep
+docs/snapshot.json
