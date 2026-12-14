@@ -6,7 +6,7 @@ from krypto.stratsignals import EXAMPLES, FNS, evaluate
 
 def test_every_new_strategy_fires_on_fixture_candles():
     assert set(extra_names()) == set(FNS) == set(EXAMPLES)
-    assert len(extra_names()) == 46
+    assert len(extra_names()) == 47
     for name in extra_names():
         build, side = EXAMPLES[name]
         market, ctx = build()

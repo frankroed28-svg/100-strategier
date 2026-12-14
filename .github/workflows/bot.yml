@@ -3,6 +3,13 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "krypto/**"
+      - "bot.py"
+      - ".github/workflows/**"
+      - "requirements.txt"
 permissions:
   contents: write
 concurrency:
@@ -51,6 +58,7 @@ jobs:
             data/analysis.jsonl
             data/rapport.md
             data/test_window.json
+            data/liq_history.json
             docs/snapshot.json
           )
           for f in "${files[@]}"; do
@@ -62,7 +70,7 @@ jobs:
             echo "Intet at committe."
             exit 0
           fi
-          git commit -m "tick: papir-status"
+          git commit -m "tick: papir-status [skip ci]"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep $((i * 3))

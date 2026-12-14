@@ -155,7 +155,7 @@ def write_rapport(window=None, path=None):
     lines.append("")
     lines.append("| Strategi | Handler | Gevinst % | Profitfaktor | Netto |")
     lines.append("| --- | ---: | ---: | ---: | ---: |")
-    names = []
+    names = [n for n in cfg.allowed_strategies if n in cfg.arms]
     for row in rows:
         if row.get("strategy") not in names:
             names.append(row.get("strategy"))

@@ -14,3 +14,4 @@ data/*
 !data/rapport.md
 !data/test.json
 !data/test_window.json
+!data/liq_history.json

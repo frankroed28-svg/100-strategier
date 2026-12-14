@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 
 from . import indicators as I
+from . import liqbook
 
 FNS = {}
 EXAMPLES = {}
@@ -832,6 +833,14 @@ def sig_altdom(market, ctx):
     return False, [], "long"
 
 
+@_reg("liqflat")
+def sig_liqflat(market, ctx):
+    ok, note = liqbook.entry_ok(market, ctx.get("liq_history") or {}, ctx.get("now") or 0)
+    if ok:
+        return True, [note], "long"
+    return False, [], "long"
+
+
 @_reg("copycat")
 def sig_copycat(market, ctx):
     if not market.get("is_new"):
@@ -1070,6 +1079,13 @@ def _build_examples():
     def copycat():
         return _mkt(symbol="BONK2", is_new=True), {"hot_names": ["BONK", "PEPE"]}
 
+    def liqflat():
+        now = 2_000_000.0
+        market = _mkt(liq=140_000, price=1.01)
+        market["key"] = "solana:flat"
+        hist = {"solana:flat": [[now - 6 * 3600, 100_000, 1.0]]}
+        return market, {"liq_history": hist, "now": now}
+
     mapping = {
         "supertrend": supertrend, "utbot": utbot, "ichimoku": ichimoku, "atrlinje": atrlinje,
         "emabaand": emabaand, "smakryds": smakryds, "macd": macd, "mtf": mtf, "knn": knn,
@@ -1080,8 +1096,8 @@ def _build_examples():
         "vwapband": vwapband, "rsidiv": rsidiv, "rsi2": rsi2, "vol7x": vol7x, "hvaler": hvaler,
         "volz": volz, "cvdpres": cvdpres, "pumpfade": pumpfade, "cvddiv": cvddiv, "stille": stille,
         "voltor": voltor, "btclag": btclag, "folger": folger, "rotation": rotation, "sollead": sollead,
-        "memestyrke": memestyrke, "memealarm": memealarm, "memecyklus": memecyklus, "altdom": altdom,
-        "copycat": copycat,
+        "memestyrke": memestyrke, "memealarm": memealarm,         "memecyklus": memecyklus, "altdom": altdom,
+        "copycat": copycat, "liqflat": liqflat,
     }
     shorts = {"spikefade", "takerrev", "pumpfade", "copycat", "cvddiv"}
     for name, fn in mapping.items():

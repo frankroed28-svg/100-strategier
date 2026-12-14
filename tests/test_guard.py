@@ -37,7 +37,7 @@ def test_blocks_thin_pool_disabled_strategy_and_off_scope(data_dir):
     assert cfg.balances["polymarket"] == 0.0
     assert cfg.allowed_strategies[:3] == ["mellem", "dyk", "trend"]
     assert "polymarket" not in cfg.allowed_strategies
-    assert len(cfg.allowed_strategies) == 49
+    assert len(cfg.allowed_strategies) == 50
     assert cfg.balances["supertrend"] == 500
 
     housing = guard.inspect_signal(st, cfg, "dyk", cfg.arms["dyk"], _dex("HUS", kind="housing", liq=500_000), 50)

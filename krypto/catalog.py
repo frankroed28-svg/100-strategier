@@ -49,6 +49,8 @@ _ROWS = [
     ("memecyklus", "Meme-rally-cyklus", "cross", "Cross-asset", False, 8, 18, False, "DOGE, PEPE, BONK, SHIB i rækkefølge."),
     ("altdom", "Altcoin mod BTC-dominans", "cross", "Cross-asset", True, 7, 16, False, "Faldende dominans og stærk alt. Stigende dominans kan give papir-short."),
     ("copycat", "Fade copycat", "ovrige", "Øvrige", True, 8, 18, False, "Nyt token der kopierer et varmt navn. Papir-short."),
+    ("liqflat", "Likviditet stiger, pris flad", "likviditet", "Likviditet", False, 4, 8, False,
+     "Likviditet op mindst 30 % på ca. 6 timer mens prisen er inden for ±3 %. Kun lang. Kræver ca. 6 timers historik."),
 ]
 
 
@@ -90,4 +92,8 @@ def extra_arms():
             "regime_min": 0,
             "exit_dry_volume": dry,
         }
+    if "liqflat" in out:
+        out["liqflat"]["time_stop_min"] = 24 * 60
+        out["liqflat"]["exit_liq_drop"] = True
+        out["liqflat"]["stale_min"] = 24 * 60
     return out

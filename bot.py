@@ -22,7 +22,7 @@ import sys
 import time
 
 from krypto import (
-    analyst, candles, cleanup, config, data, dry, engine, equity, guard, learner, logger,
+    analyst, candles, cleanup, config, data, dry, engine, equity, guard, learner, liqbook, logger,
     polymarket, regime, riskguard, scanner, security, signal, snapshot, state, testperiod,
 )
 from krypto.equity import new_account
@@ -104,6 +104,8 @@ def _tick(cfg):
 
     candle_stats = candles.attach(st, cfg, markets, client)
     ctx = candles.context(st, cfg, markets, client)
+    ctx["liq_history"] = liqbook.record_markets(markets, t0)
+    ctx["now"] = t0
     logger.event(
         "SKANNER", "lys",
         f"{candle_stats['pools']} puljer, {candle_stats['calls']} kald, {candle_stats['trades']} handler"
@@ -127,6 +129,11 @@ def _tick(cfg):
                 and (now() - pos["opened"]) > 600
             ):
                 why = "volumen tørrer ud"
+            if (
+                why is None and getattr(arm, "exit_liq_drop", False) and market
+                and pos.get("entry_liq") and market.get("liq", 0) <= pos["entry_liq"] * 0.80
+            ):
+                why = "likviditet faldt mindst 20% fra indgang"
             if why is None:
                 why = engine.manage(acct, pos, market, arm, cfg, rng)
             if not why:
