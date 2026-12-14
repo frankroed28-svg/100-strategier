@@ -128,6 +128,7 @@ def _live(st, cfg, client, extra_tokens):
             key = f"{chain}:{addr}"
             market["src"] = wl.get(key, {}).get("src", [])
             market["is_new"] = wl.get(key, {}).get("new", False)
+            market["key"] = key
             markets[key] = market
     held = set(st.get("_pos_keys") or [])
     for key, market in list(markets.items()):

@@ -26,6 +26,14 @@ def test_log_is_append_only(data_dir):
     assert len(feed.filter_events(rows, mode="shadow")) == 1
 
 
+def test_user_agent_is_ascii():
+    from krypto.data import _session
+
+    ua = _session.headers["User-Agent"]
+    ua.encode("ascii")
+    assert "laesning" in ua
+
+
 def test_summarize_omits_dead_fields():
     pair = {
         "chainId": "solana", "dexId": "raydium", "pairAddress": "p", "url": "https://dexscreener.com/solana/p",

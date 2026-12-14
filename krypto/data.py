@@ -15,7 +15,7 @@ GT = "https://api.geckoterminal.com/api/v2"
 GT_NET = {"solana": "solana", "base": "base", "ethereum": "eth", "bsc": "bsc", "arbitrum": "arbitrum"}
 
 _session = requests.Session()
-_session.headers["User-Agent"] = "100-strategier-paper/1.0 (papir, kun læsning)"
+_session.headers["User-Agent"] = "100-strategier-paper/1.0 (papir, kun laesning)"
 
 
 def get_json(url, timeout=20, retries=2):
