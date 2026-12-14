@@ -66,11 +66,11 @@ def test_summarize_omits_dead_fields():
 
 def test_dashboard_markup():
     html = Path("docs/index.html").read_text(encoding="utf-8")
-    assert "#030509" in html
+    assert "Eksempeldata" in html
+    assert "TEST_START" in html or "Testvindue" in html
     assert "SKYGGE" in html
-    assert 'id="pz"' in html
-    assert "pause" in html
-    assert "VAGTEN" in html
+    assert "VAGTEN" in html or "Vagten" in html
+    assert "Analytiker" in html
     lowered = html.lower()
     for banned in ("liquidation hunter", "likvidationsring", "ignition", "boligmarked"):
         assert banned not in lowered

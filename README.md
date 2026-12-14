@@ -105,7 +105,7 @@ Dashboardet læser `docs/snapshot.json`. GitHub Pages skal pege på branch `main
 
 ## Dashboard
 
-`docs/index.html` er en statisk side i mørkt terminal-look: rangiste i familier, detaljer, og et feed der kan pauses og filtreres pr. agent. Skygge er dæmpet og mærket SKYGGE.
+`docs/index.html` er et roligt overblik på dansk: nøgletal, søjler pr. strategi og familietabeller. Siden læser `snapshot.json`. Uden den fil vises eksempeldata, mærket Eksempeldata. Skyggehandler er mærket SKYGGE.
 
 Når botten kører, skriver den `data/snapshot.json` (og `docs/snapshot.json`, hvis data-mappen er den almindelige). Åbn siden via en lokal server, så feedet kan hente snapshot:
 
