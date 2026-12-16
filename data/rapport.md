@@ -11,7 +11,7 @@ Kun papirpenge. Polymarket er slukket.
 | --- | ---: | ---: | ---: | ---: |
 | Mellem-pool-trend | 0 | 0% | 0,00 | $0,00 |
 | Dyk i optrend | 1 | 0% | 0,00 | -$6,47 |
-| Trend-følger | 2 | 0% | 0,00 | -$36,57 |
+| Trend-følger | 4 | 0% | 0,00 | -$113,32 |
 | Supertrend + EMA200 | 0 | 0% | 0,00 | $0,00 |
 | UT Bot ATR-trailing | 1 | 100% | ingen tab | $32,37 |
 | Ichimoku TK-kryds + MFI | 0 | 0% | 0,00 | $0,00 |
@@ -23,8 +23,8 @@ Kun papirpenge. Polymarket er slukket.
 | Lorentzian kNN | 0 | 0% | 0,00 | $0,00 |
 | Flere købere end sælgere | 2 | 0% | 0,00 | -$24,67 |
 | Rate-of-change + volumen | 1 | 0% | 0,00 | -$17,41 |
-| Tværsnits-momentum | 1 | 0% | 0,00 | -$6,88 |
-| Likvid momentum / illikvid vending | 1 | 100% | ingen tab | $34,23 |
+| Tværsnits-momentum | 3 | 33% | 0,58 | -$18,76 |
+| Likvid momentum / illikvid vending | 3 | 33% | 0,48 | -$37,16 |
 | Volumen-breakout | 0 | 0% | 0,00 | $0,00 |
 | Bollinger-squeeze breakout | 0 | 0% | 0,00 | $0,00 |
 | Squeeze Momentum | 0 | 0% | 0,00 | $0,00 |
@@ -64,7 +64,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### stop ramt efter rug/likviditetsdræn
 
-6 handler, sum $141,62.
+7 handler, sum $167,82.
 
 - UEI short: stop ramt efter rug/likviditetsdræn, resultat $32,37 (54,0%), MFE 83,5%, MAE -0,6%.
 - UEI short: stop ramt efter rug/likviditetsdræn, resultat $34,23 (57,0%), MFE 84,7%, MAE -0,8%.
@@ -74,7 +74,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### stop ramt efter rug/likviditetsdræn
 
-8 handler, sum -$140,00.
+13 handler, sum -$326,22.
 
 - UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$18,40 (-30,0%), MFE -0,7%, MAE -28,8%.
 - UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,40 (-30,0%), MFE -0,7%, MAE -28,8%.
