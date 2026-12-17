@@ -23,7 +23,7 @@ Kun papirpenge. Polymarket er slukket.
 | Lorentzian kNN | 2 | 0% | 0,00 | -$12,94 |
 | Flere købere end sælgere | 5 | 20% | 0,13 | -$25,07 |
 | Rate-of-change + volumen | 2 | 50% | 0,45 | -$9,54 |
-| Tværsnits-momentum | 7 | 29% | 0,51 | -$25,51 |
+| Tværsnits-momentum | 8 | 38% | 0,66 | -$17,60 |
 | Likvid momentum / illikvid vending | 3 | 33% | 0,48 | -$37,16 |
 | Volumen-breakout | 1 | 100% | ingen tab | $7,21 |
 | Bollinger-squeeze breakout | 1 | 100% | ingen tab | $8,16 |
@@ -33,7 +33,7 @@ Kun papirpenge. Polymarket er slukket.
 | Turtle-regler | 1 | 100% | ingen tab | $7,04 |
 | ATH-brud | 0 | 0% | 0,00 | $0,00 |
 | Dip-reclaim af VWAP efter -35% | 0 | 0% | 0,00 | $0,00 |
-| Fald fra 15-min top | 4 | 25% | 0,10 | -$33,24 |
+| Fald fra 15-min top | 5 | 20% | 0,08 | -$43,01 |
 | Bollinger nedre bånd-dip | 0 | 0% | 0,00 | $0,00 |
 | Spike-fade 3σ | 0 | 0% | 0,00 | $0,00 |
 | 15-min vending efter taker-flow | 0 | 0% | 0,00 | $0,00 |
@@ -72,7 +72,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout med plus
 
-11 handler, sum $60,45.
+12 handler, sum $68,35.
 
 - DEGO long: timeout med plus, resultat $3,58 (6,3%), MFE 8,1%, MAE -0,5%.
 - FINE short: timeout med plus, resultat $0,40 (0,7%), MFE 2,3%, MAE -1,1%.
@@ -104,10 +104,11 @@ Kun papirpenge. Polymarket er slukket.
 
 ### stop ramt da regimet vendte
 
-2 handler, sum -$18,71.
+3 handler, sum -$28,48.
 
 - DEGO short: stop ramt da regimet vendte, resultat -$9,28 (-15,5%), MFE -0,5%, MAE -13,7%.
 - DEGO short: stop ramt da regimet vendte, resultat -$9,43 (-15,7%), MFE -0,7%, MAE -13,9%.
+- PINO long: stop ramt da regimet vendte, resultat -$9,77 (-17,4%), MFE 0,3%, MAE -16,1%.
 
 ### timeout/flad
 
