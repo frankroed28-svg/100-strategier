@@ -23,18 +23,18 @@ Kun papirpenge. Polymarket er slukket.
 | Lorentzian kNN | 3 | 0% | 0,00 | -$20,41 |
 | Flere købere end sælgere | 5 | 20% | 0,13 | -$25,07 |
 | Rate-of-change + volumen | 2 | 50% | 0,45 | -$9,54 |
-| Tværsnits-momentum | 8 | 38% | 0,66 | -$17,60 |
+| Tværsnits-momentum | 9 | 44% | 0,68 | -$16,76 |
 | Likvid momentum / illikvid vending | 3 | 33% | 0,48 | -$37,16 |
 | Volumen-breakout | 1 | 100% | ingen tab | $7,21 |
-| Bollinger-squeeze breakout | 1 | 100% | ingen tab | $8,16 |
+| Bollinger-squeeze breakout | 2 | 100% | ingen tab | $9,05 |
 | Squeeze Momentum | 0 | 0% | 0,00 | $0,00 |
 | ATR-breakout 15 min | 1 | 100% | ingen tab | $8,24 |
 | Donchian-kanal | 1 | 100% | ingen tab | $7,13 |
 | Turtle-regler | 1 | 100% | ingen tab | $7,04 |
 | ATH-brud | 0 | 0% | 0,00 | $0,00 |
 | Dip-reclaim af VWAP efter -35% | 0 | 0% | 0,00 | $0,00 |
-| Fald fra 15-min top | 5 | 20% | 0,08 | -$43,01 |
-| Bollinger nedre bånd-dip | 0 | 0% | 0,00 | $0,00 |
+| Fald fra 15-min top | 6 | 17% | 0,07 | -$45,92 |
+| Bollinger nedre bånd-dip | 1 | 0% | 0,00 | -$3,13 |
 | Spike-fade 3σ | 0 | 0% | 0,00 | $0,00 |
 | 15-min vending efter taker-flow | 0 | 0% | 0,00 | $0,00 |
 | Swing-VWAP-pullback | 1 | 100% | ingen tab | $8,18 |
@@ -53,7 +53,7 @@ Kun papirpenge. Polymarket er slukket.
 | BTC-følger | 3 | 33% | 0,75 | -$2,14 |
 | Rotation BTC-ETH-alts | 2 | 0% | 0,00 | -$23,20 |
 | SOL-lead | 0 | 0% | 0,00 | $0,00 |
-| Memesektor relativ styrke | 7 | 29% | 0,57 | -$10,44 |
+| Memesektor relativ styrke | 8 | 38% | 0,61 | -$9,52 |
 | Meme-alarm | 3 | 0% | 0,00 | -$40,47 |
 | Meme-rally-cyklus | 0 | 0% | 0,00 | $0,00 |
 | Altcoin mod BTC-dominans | 1 | 100% | ingen tab | $59,31 |
@@ -72,7 +72,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout med plus
 
-15 handler, sum $83,08.
+18 handler, sum $85,74.
 
 - DEGO long: timeout med plus, resultat $3,58 (6,3%), MFE 8,1%, MAE -0,5%.
 - FINE short: timeout med plus, resultat $0,40 (0,7%), MFE 2,3%, MAE -1,1%.
@@ -112,7 +112,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout/flad
 
-6 handler, sum -$12,77.
+8 handler, sum -$18,81.
 
 - DEGO long: timeout/flad, resultat -$2,07 (-3,5%), MFE -0,5%, MAE -1,9%.
 - FINE long: timeout/flad, resultat -$3,15 (-5,5%), MFE -0,5%, MAE -3,9%.
