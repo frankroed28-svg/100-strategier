@@ -21,19 +21,19 @@ Kun papirpenge. Polymarket er slukket.
 | MACD + EMA-filter | 5 | 40% | 3,57 | $66,27 |
 | Multi-tidsramme-enighed | 0 | 0% | 0,00 | $0,00 |
 | Lorentzian kNN | 4 | 25% | 4,27 | $66,82 |
-| Flere købere end sælgere | 8 | 50% | 6,49 | $157,44 |
+| Flere købere end sælgere | 10 | 60% | 10,69 | $277,52 |
 | Rate-of-change + volumen | 2 | 50% | 0,45 | -$9,54 |
-| Tværsnits-momentum | 12 | 50% | 0,83 | -$9,98 |
+| Tværsnits-momentum | 14 | 57% | 3,81 | $168,88 |
 | Likvid momentum / illikvid vending | 3 | 33% | 0,48 | -$37,16 |
 | Volumen-breakout | 1 | 100% | ingen tab | $7,21 |
 | Bollinger-squeeze breakout | 2 | 100% | ingen tab | $9,05 |
 | Squeeze Momentum | 0 | 0% | 0,00 | $0,00 |
-| ATR-breakout 15 min | 2 | 100% | ingen tab | $100,63 |
+| ATR-breakout 15 min | 3 | 100% | ingen tab | $167,64 |
 | Donchian-kanal | 2 | 100% | ingen tab | $99,35 |
 | Turtle-regler | 1 | 100% | ingen tab | $7,04 |
 | ATH-brud | 1 | 100% | ingen tab | $90,67 |
 | Dip-reclaim af VWAP efter -35% | 0 | 0% | 0,00 | $0,00 |
-| Fald fra 15-min top | 7 | 29% | 1,73 | $36,26 |
+| Fald fra 15-min top | 8 | 38% | 2,95 | $96,44 |
 | Bollinger nedre bånd-dip | 1 | 0% | 0,00 | -$3,13 |
 | Spike-fade 3σ | 0 | 0% | 0,00 | $0,00 |
 | 15-min vending efter taker-flow | 0 | 0% | 0,00 | $0,00 |
@@ -45,18 +45,18 @@ Kun papirpenge. Polymarket er slukket.
 | Hvaler 3 køb | 0 | 0% | 0,00 | $0,00 |
 | Volumen-z-score | 0 | 0% | 0,00 | $0,00 |
 | CVD-pres | 0 | 0% | 0,00 | $0,00 |
-| Pump-fade | 0 | 0% | 0,00 | $0,00 |
+| Pump-fade | 1 | 0% | 0,00 | -$61,36 |
 | CVD-divergens | 2 | 50% | 37,27 | $15,28 |
 | Stille akkumulering | 1 | 0% | 0,00 | -$18,01 |
 | Volumen tørrer ud | 0 | 0% | 0,00 | $0,00 |
 | BTC-lead til altcoin | 0 | 0% | 0,00 | $0,00 |
-| BTC-følger | 3 | 33% | 0,75 | -$2,14 |
+| BTC-følger | 4 | 25% | 0,55 | -$5,38 |
 | Rotation BTC-ETH-alts | 4 | 25% | 0,15 | -$29,64 |
 | SOL-lead | 0 | 0% | 0,00 | $0,00 |
-| Memesektor relativ styrke | 11 | 45% | 0,94 | -$2,04 |
-| Meme-alarm | 6 | 50% | 4,35 | $135,71 |
+| Memesektor relativ styrke | 13 | 54% | 6,58 | $179,57 |
+| Meme-alarm | 7 | 57% | 7,18 | $249,99 |
 | Meme-rally-cyklus | 0 | 0% | 0,00 | $0,00 |
-| Altcoin mod BTC-dominans | 3 | 67% | 3,59 | $47,01 |
+| Altcoin mod BTC-dominans | 4 | 50% | 0,50 | -$64,06 |
 | Fade copycat | 4 | 50% | 0,94 | -$1,16 |
 | Likviditet stiger, pris flad | 0 | 0% | 0,00 | $0,00 |
 
@@ -64,7 +64,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### delvis mål + breakeven
 
-12 handler, sum $968,79.
+20 handler, sum $1.689,68.
 
 - PINO long: delvis mål + breakeven, resultat $8,18 (13,6%), MFE 15,2%, MAE -0,7%.
 - SAKURA long: delvis mål + breakeven, resultat $83,88 (151,2%), MFE 154,9%, MAE -2,1%.
@@ -80,7 +80,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout med plus
 
-22 handler, sum $115,96.
+23 handler, sum $117,08.
 
 - DEGO long: timeout med plus, resultat $3,58 (6,3%), MFE 8,1%, MAE -0,5%.
 - FINE short: timeout med plus, resultat $0,40 (0,7%), MFE 2,3%, MAE -1,1%.
@@ -96,6 +96,14 @@ Kun papirpenge. Polymarket er slukket.
 
 ## Tab
 
+### forkert indgang
+
+25 handler, sum -$417,08.
+
+- UEI long: forkert indgang, resultat -$6,47 (-11,6%), MFE -0,8%, MAE -10,2%.
+- UEI long: forkert indgang, resultat -$6,92 (-11,5%), MFE -0,5%, MAE -9,9%.
+- UEI long: forkert indgang, resultat -$6,88 (-11,5%), MFE -0,7%, MAE -10,1%.
+
 ### stop ramt efter rug/likviditetsdræn
 
 13 handler, sum -$326,22.
@@ -103,14 +111,6 @@ Kun papirpenge. Polymarket er slukket.
 - UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$18,40 (-30,0%), MFE -0,7%, MAE -28,8%.
 - UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,40 (-30,0%), MFE -0,7%, MAE -28,8%.
 - UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,98 (-30,0%), MFE -0,7%, MAE -28,8%.
-
-### forkert indgang
-
-23 handler, sum -$244,65.
-
-- UEI long: forkert indgang, resultat -$6,47 (-11,6%), MFE -0,8%, MAE -10,2%.
-- UEI long: forkert indgang, resultat -$6,92 (-11,5%), MFE -0,5%, MAE -9,9%.
-- UEI long: forkert indgang, resultat -$6,88 (-11,5%), MFE -0,7%, MAE -10,1%.
 
 ### stop ramt da regimet vendte
 
@@ -122,7 +122,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout/flad
 
-8 handler, sum -$18,81.
+9 handler, sum -$22,05.
 
 - DEGO long: timeout/flad, resultat -$2,07 (-3,5%), MFE -0,5%, MAE -1,9%.
 - FINE long: timeout/flad, resultat -$3,15 (-5,5%), MFE -0,5%, MAE -3,9%.
