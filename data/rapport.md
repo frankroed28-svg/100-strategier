@@ -20,20 +20,20 @@ Kun papirpenge. Polymarket er slukket.
 | SMA-kryds | 1 | 0% | 0,00 | -$17,98 |
 | MACD + EMA-filter | 5 | 40% | 3,57 | $66,27 |
 | Multi-tidsramme-enighed | 0 | 0% | 0,00 | $0,00 |
-| Lorentzian kNN | 5 | 40% | 5,53 | $92,47 |
-| Flere købere end sælgere | 12 | 58% | 9,57 | $302,44 |
+| Lorentzian kNN | 6 | 33% | 4,91 | $89,90 |
+| Flere købere end sælgere | 13 | 54% | 8,86 | $299,60 |
 | Rate-of-change + volumen | 2 | 50% | 0,45 | -$9,54 |
 | Tværsnits-momentum | 16 | 50% | 2,37 | $132,42 |
 | Likvid momentum / illikvid vending | 3 | 33% | 0,48 | -$37,16 |
 | Volumen-breakout | 1 | 100% | ingen tab | $7,21 |
 | Bollinger-squeeze breakout | 2 | 100% | ingen tab | $9,05 |
 | Squeeze Momentum | 0 | 0% | 0,00 | $0,00 |
-| ATR-breakout 15 min | 4 | 100% | ingen tab | $167,79 |
+| ATR-breakout 15 min | 5 | 80% | 61,44 | $165,06 |
 | Donchian-kanal | 2 | 100% | ingen tab | $99,35 |
 | Turtle-regler | 1 | 100% | ingen tab | $7,04 |
 | ATH-brud | 1 | 100% | ingen tab | $90,67 |
 | Dip-reclaim af VWAP efter -35% | 0 | 0% | 0,00 | $0,00 |
-| Fald fra 15-min top | 8 | 38% | 2,95 | $96,44 |
+| Fald fra 15-min top | 9 | 33% | 1,21 | $25,36 |
 | Bollinger nedre bånd-dip | 1 | 0% | 0,00 | -$3,13 |
 | Spike-fade 3σ | 0 | 0% | 0,00 | $0,00 |
 | 15-min vending efter taker-flow | 0 | 0% | 0,00 | $0,00 |
@@ -47,13 +47,13 @@ Kun papirpenge. Polymarket er slukket.
 | CVD-pres | 0 | 0% | 0,00 | $0,00 |
 | Pump-fade | 1 | 0% | 0,00 | -$61,36 |
 | CVD-divergens | 3 | 67% | 93,16 | $38,83 |
-| Stille akkumulering | 1 | 0% | 0,00 | -$18,01 |
+| Stille akkumulering | 2 | 0% | 0,00 | -$19,90 |
 | Volumen tørrer ud | 0 | 0% | 0,00 | $0,00 |
 | BTC-lead til altcoin | 0 | 0% | 0,00 | $0,00 |
-| BTC-følger | 6 | 33% | 1,98 | $14,38 |
+| BTC-følger | 7 | 29% | 1,80 | $12,94 |
 | Rotation BTC-ETH-alts | 6 | 33% | 0,15 | -$33,10 |
 | SOL-lead | 0 | 0% | 0,00 | $0,00 |
-| Memesektor relativ styrke | 15 | 53% | 5,87 | $177,37 |
+| Memesektor relativ styrke | 16 | 56% | 8,06 | $257,26 |
 | Meme-alarm | 9 | 44% | 2,97 | $192,82 |
 | Meme-rally-cyklus | 0 | 0% | 0,00 | $0,00 |
 | Altcoin mod BTC-dominans | 4 | 50% | 0,50 | -$64,06 |
@@ -72,7 +72,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### stop ramt efter rug/likviditetsdræn
 
-8 handler, sum $227,13.
+9 handler, sum $307,01.
 
 - UEI short: stop ramt efter rug/likviditetsdræn, resultat $32,37 (54,0%), MFE 83,5%, MAE -0,6%.
 - UEI short: stop ramt efter rug/likviditetsdræn, resultat $34,23 (57,0%), MFE 84,7%, MAE -0,8%.
@@ -96,6 +96,14 @@ Kun papirpenge. Polymarket er slukket.
 
 ## Tab
 
+### stop ramt efter rug/likviditetsdræn
+
+15 handler, sum -$448,12.
+
+- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$18,40 (-30,0%), MFE -0,7%, MAE -28,8%.
+- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,40 (-30,0%), MFE -0,7%, MAE -28,8%.
+- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,98 (-30,0%), MFE -0,7%, MAE -28,8%.
+
 ### forkert indgang
 
 25 handler, sum -$417,08.
@@ -103,14 +111,6 @@ Kun papirpenge. Polymarket er slukket.
 - UEI long: forkert indgang, resultat -$6,47 (-11,6%), MFE -0,8%, MAE -10,2%.
 - UEI long: forkert indgang, resultat -$6,92 (-11,5%), MFE -0,5%, MAE -9,9%.
 - UEI long: forkert indgang, resultat -$6,88 (-11,5%), MFE -0,7%, MAE -10,1%.
-
-### stop ramt efter rug/likviditetsdræn
-
-14 handler, sum -$377,04.
-
-- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$18,40 (-30,0%), MFE -0,7%, MAE -28,8%.
-- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,40 (-30,0%), MFE -0,7%, MAE -28,8%.
-- UNCLEMILO long: stop ramt efter rug/likviditetsdræn, resultat -$17,98 (-30,0%), MFE -0,7%, MAE -28,8%.
 
 ### stop ramt da regimet vendte
 
@@ -122,7 +122,7 @@ Kun papirpenge. Polymarket er slukket.
 
 ### timeout/flad
 
-16 handler, sum -$52,26.
+21 handler, sum -$63,73.
 
 - DEGO long: timeout/flad, resultat -$2,07 (-3,5%), MFE -0,5%, MAE -1,9%.
 - FINE long: timeout/flad, resultat -$3,15 (-5,5%), MFE -0,5%, MAE -3,9%.
